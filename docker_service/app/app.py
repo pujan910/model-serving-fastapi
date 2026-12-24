@@ -3,7 +3,7 @@ from pydantic import BaseModel, conlist
 import joblib
 import os
 
-app = FastAPI(title="Milestone 2 ML Service")
+app = FastAPI(title="Prediction Service")
 
 MODEL_PATH = os.getenv("MODEL_PATH", "app/model.joblib")
 

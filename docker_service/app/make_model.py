@@ -8,7 +8,7 @@ y = np.array([1,2,3,4], dtype=float)
 m = LinearRegression()
 m.fit(X, y)
 
-joblib.dump(m, "module3/milestone2/app/model.joblib")
+joblib.dump(m, "docker_service/app/model.joblib")
 print("Saved model to app/model.joblib")
 
 

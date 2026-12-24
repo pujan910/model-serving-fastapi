@@ -1,5 +1,5 @@
 from fastapi.testclient import TestClient
-from module3.milestone2.app.app import app
+from docker_service.app.app import app
 
 client = TestClient(app)
 

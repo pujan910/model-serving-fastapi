@@ -4,11 +4,11 @@ from typing import List
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-# Load model ONCE at startup (important for grading)
+# Load model ONCE at startup
 with open("model.pkl", "rb") as f:
     model = pickle.load(f)
 
-app = FastAPI(title="IDS 568 Milestone 1 API")
+app = FastAPI(title="Iris Prediction API")
 
 # Request schema
 class PredictRequest(BaseModel):

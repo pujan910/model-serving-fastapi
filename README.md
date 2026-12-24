@@ -1,65 +1,48 @@
-# IDS568-milestone1
+# Model Serving with FastAPI, Docker and Google Cloud
 
-IDS 568 Milestone 1 – Model serving with FastAPI, Cloud Run, and Cloud Functions
+Three ways to put a small machine learning model behind a web API, so any app can send numbers and get a prediction back.
 
----
+| Version | Model | Folder |
+|---|---|---|
+| **Cloud Run:** a FastAPI container | Iris flower classifier | repo root |
+| **Cloud Functions:** no server to manage | Iris flower classifier | `cloud_function/` |
+| **Docker Compose:** health check, input checks and tests | Small linear regression | `docker_service/` |
 
-## Overview
+The models are simple on purpose. The point of the project is the serving, packaging and testing around them.
 
-This project demonstrates an end-to-end machine learning deployment pipeline using FastAPI, Docker, and Google Cloud services.  
-A trained machine learning model is exposed as a REST API that accepts input features and returns predictions.  
-The model is deployed using both **Google Cloud Run** and **Google Cloud Functions**.
+## Run it with Docker
 
----
-
-## Tech Stack
-
-- Python  
-- FastAPI  
-- Docker  
-- Google Cloud Run  
-- Google Cloud Functions  
-- Google Artifact Registry  
-- Google Cloud Build  
-
----
-
-## Project Structure
-IDS568-milestone1/
-├── Dockerfile
-├── main.py
-├── model.pkl
-├── requirements.txt
-├── cloud_function/
-│ ├── main.py
-│ └── requirements.txt
-└── README.md
-
-
-## Deployed Services
-
-### Cloud Run (FastAPI Service)
-
-**Base URL:**  
-https://fastapi-service-226183649533.us-central1.run.app
-
-**Swagger UI:**  
-https://fastapi-service-226183649533.us-central1.run.app/docs
-
-> Note: Accessing the base URL directly in a browser returns `{"detail":"Not Found"}`.  
-> This is expected behavior because the API only exposes the `/predict` endpoint.
-
-**Example request:**
 ```bash
-curl -X POST "https://fastapi-service-226183649533.us-central1.run.app/predict" \
+docker build -t iris-api .
+docker run -p 8080:8080 iris-api
+```
+
+```bash
+curl -X POST http://localhost:8080/predict \
   -H "Content-Type: application/json" \
-  -d '{"features":[5.1,3.5,1.4,0.2]}'
+  -d '{"features": [5.1, 3.5, 1.4, 0.2]}'
+# {"prediction":0}
+```
 
-  ## AFTER RUNNING IT, OUR PREDICTED RESPONSE WAS:
-  {"prediction": 0}
+Interactive API docs are at <http://localhost:8080/docs>.
 
+## Deploy to Cloud Run
 
-## Summary
+```bash
+gcloud run deploy iris-api --source . --region us-central1
+```
 
-This milestone demonstrates successful model serving using both Cloud Run and Cloud Functions.  
-The deployed services accept numerical feature inputs and return predictions through a REST API interface.
+## Tests
+
+GitHub Actions runs the tests on every push. They cover a good request, missing input and empty input.
+
+```bash
+pip install -r docker_service/app/requirements.txt
+python -m pytest docker_service/tests -q
+```
+
+## Built with
+
+Python, FastAPI, scikit-learn, Docker, GitHub Actions, Google Cloud Run, Google Cloud Functions
+
+*Built for a graduate MLOps course at the University of Illinois Chicago.*
