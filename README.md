@@ -1,5 +1,7 @@
 # Model Serving with FastAPI, Docker and Google Cloud
 
+📅 **February 2026** (class project) · tidied for GitHub in December 2026
+
 Three ways to put a small machine learning model behind a web API, so any app can send numbers and get a prediction back.
 
 | Version | Model | Folder |
